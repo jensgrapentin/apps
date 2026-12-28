@@ -14,6 +14,19 @@ portals:
       - $variable: web_port
 
 questions:
+  - variable: sdr_hardware
+    label: SDR Hardware Type
+    description: Select RTL-SDR for standard USB dongles (plug & play) or SDRplay for RSP1/RSP1A/RSPdx/RSPduo devices (includes SDRplay API & SoapySDRPlay3).
+    group: Station Configuration
+    schema:
+      type: string
+      default: "rtl-sdr"
+      required: true
+      enum:
+        - value: "rtl-sdr"
+          description: "RTL-SDR (USB Dongle - Standard)"
+        - value: "sdrplay"
+          description: "SDRplay (RSP1 / RSP1A / RSPdx / RSPduo)"
   - variable: station_name
     label: Station Name
     group: Station Configuration
@@ -52,12 +65,12 @@ questions:
       type: string
       default: ""
   - variable: rtl_device
-    label: SDR Device Index / Driver
-    description: Optional rtl_433 device string (e.g. 0 or driver=sdrplay).
+    label: Custom SDR Device Index / Driver (Optional)
+    description: Leave empty for automatic selection (0 for RTL-SDR, driver=sdrplay for SDRplay), or enter a custom rtl_433 -d argument.
     group: Station Configuration
     schema:
       type: string
-      default: "0"
+      default: ""
   - variable: web_port
     label: Web UI Port
     group: Networking and Storage

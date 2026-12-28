@@ -3,12 +3,18 @@ image:
   pullPolicy: IfNotPresent
   tag: "1.0.0"
 
+sdrplay_image:
+  repository: ghcr.io/jensgrapentin/sdr-weather-dashboard
+  pullPolicy: IfNotPresent
+  tag: "1.0.0-sdrplay"
+
+sdr_hardware: rtl-sdr
 station_name: My Weather Station
 latitude: "53.81"
 longitude: "13.76"
 frequency: "868.3M"
 sensor_model: ""
-rtl_device: "0"
+rtl_device: ""
 web_port: 8074
 data_storage:
   type: ixVolume
